@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>A Little Surprise for Sithuu 💗</title>
+<style>
+:root{--pink:#ff6f9f;--deep:#c83d75;--ink:#613348;--cream:#fff8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff8fb,#ffe7f0 48%,#fff4f8);overflow-x:hidden}
+button{font:inherit}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{position:absolute;bottom:-40px;color:#f58bad;opacity:.45;animation:floatUp linear infinite}
+main{position:relative;z-index:1}
+.screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px}
+.panel{width:min(680px,100%);text-align:center;padding:clamp(28px,6vw,58px) clamp(20px,6vw,58px);border:1px solid rgba(255,255,255,.9);border-radius:30px;background:rgba(255,255,255,.68);box-shadow:0 22px 70px rgba(190,75,119,.13);backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(239,139,171,.28);border-radius:23px;pointer-events:none}
+.eyebrow{font:600 .72rem/1.4 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d56b91}
+h1,h2,p{position:relative}
+h1{font-size:clamp(2.5rem,9vw,5.2rem);line-height:1.02;margin:17px 0;color:#b93d70;font-weight:500}
+h2{font-size:clamp(2rem,7vw,3.5rem);line-height:1.1;color:#b93d70;font-weight:500;margin:12px 0 20px}
+p{font-size:clamp(1.02rem,2.7vw,1.22rem);line-height:1.8;margin:12px auto;max-width:510px}
+.small{font: .83rem/1.6 Arial,sans-serif;color:#a66d83}
+.btn{position:relative;border:0;border-radius:999px;padding:15px 27px;margin-top:22px;background:linear-gradient(110deg,#ff8db2,#e95d91);color:white;box-shadow:0 9px 22px rgba(215,83,133,.28);cursor:pointer;transition:transform .25s,box-shadow .25s;font:600 .95rem Arial,sans-serif;letter-spacing:.02em}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(215,83,133,.35)}
+.btn:focus-visible{outline:3px solid #a83266;outline-offset:4px}
+.gift-wrap{width:150px;height:132px;margin:34px auto 12px;position:relative;cursor:pointer;animation:bob 3s ease-in-out infinite}
+.gift-box{position:absolute;bottom:0;left:12px;width:126px;height:85px;border-radius:8px;background:linear-gradient(135deg,#ff9cba,#ec5c91);box-shadow:0 12px 20px #d65c8b35}
+.gift-box:before{content:"";position:absolute;left:52px;top:0;width:22px;height:100%;background:#fff0f5}
+.gift-lid{position:absolute;z-index:2;left:4px;top:28px;width:142px;height:25px;border-radius:7px;background:#e84f88;transform-origin:12px 90%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bow{position:absolute;z-index:3;top:4px;left:57px;width:38px;height:28px}
+.bow:before,.bow:after{content:"";position:absolute;width:23px;height:17px;border:6px solid #fff0f5;border-radius:50% 50% 8% 50%;transform:rotate(25deg)}
+.bow:after{left:14px;transform:scaleX(-1) rotate(25deg)}
+.gift-wrap.open .gift-lid{transform:translate(-28px,-58px) rotate(-28deg)}
+.gift-wrap.open{animation:none}
+.gift-wrap.open .gift-box{animation:glow .8s ease}
+.hidden{display:none!important}
+.reveal{animation:reveal .9s both}
+.heart{display:inline-block;color:#f16f9c;animation:heartbeat 1.6s infinite}
+.divider{width:72px;height:2px;margin:26px auto;background:linear-gradient(90deg,transparent,#ee8bad,transparent)}
+.note{padding:22px 20px;margin:24px auto 0;max-width:500px;border-radius:18px;background:#fff4f8;border:1px solid #f8d5e2;box-shadow:inset 0 0 25px #f6dce733}
+.signature{font-style:italic;font-size:clamp(1.7rem,6vw,2.5rem);color:#c34d7b;margin-top:30px}
+footer{font: .72rem Arial,sans-serif;letter-spacing:.12em;color:#bb8198;margin-top:26px}
+.sparkle{position:absolute;color:#f2a0bb;animation:twinkle 2.4s ease-in-out infinite}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti-piece{position:absolute;top:-15px;width:8px;height:13px;opacity:.9;animation:fall 3.5s linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px #ff8bb6)}}
+@keyframes reveal{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(25deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(max-width:480px){.panel{border-radius:24px}.panel:before{inset:7px;border-radius:18px}.gift-wrap{transform:scale(.9)}.btn{width:min(100%,270px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div><div id="confetti" aria-hidden="true"></div>
+<main>
+<section class="screen" id="opening">
+  <div class="panel">
+    <span class="sparkle" style="top:13%;left:13%">✦</span><span class="sparkle" style="top:22%;right:13%;animation-delay:.8s">✧</span>
+    <div class="eyebrow">A little something just for you</div>
+    <h1>Hey, Sithuu<span class="heart"> ♥</span></h1>
+    <p>There’s a tiny surprise waiting here…<br>Made with a little thought and a lot of care.</p>
+    <div class="gift-wrap" id="gift" role="button" tabindex="0" aria-label="Open your birthday gift">
+      <div class="gift-box"></div><div class="gift-lid"></div><div class="bow"></div>
+    </div>
+    <div class="small">Tap the gift to open your surprise</div>
+    <button class="btn" id="openBtn">Open your surprise ✨</button>
+  </div>
+</section>
+<section class="screen hidden" id="birthday">
+  <div class="panel reveal">
+    <div class="eyebrow">Today is all about you</div>
+    <div style="font-size:2.4rem;margin:12px">🌷 ✨ 🎂 ✨ 🌷</div>
+    <h1>Happy Birthday,<br>Sithuu!</h1>
+    <p>May your day be filled with the kind of happiness that stays in your heart long after the candles are gone.</p>
+    <div class="divider"></div>
+    <p class="small">A little wish, for someone truly special.</p>
+    <button class="btn" id="messageBtn">A message for you 💌</button>
+  </div>
+</section>
+<section class="screen hidden" id="message">
+  <div class="panel reveal">
+    <div class="eyebrow">A note from the heart</div>
+    <h2>Just for you</h2>
+    <div class="note">
+      <p>Some people make ordinary days feel a little brighter just by being themselves. I hope you never forget how special you are.</p>
+      <p>May this new chapter bring you beautiful surprises, endless smiles, exciting adventures, and every little thing your heart wishes for.</p>
+      <p>Keep shining, keep smiling, and always be wonderfully you. 💗</p>
+    </div>
+    <div class="signature">With warm wishes,<br>Kavindu Nimesh</div>
+    <footer>MADE WITH ♥ JUST FOR SITHUU</footer>
+    <button class="btn" id="againBtn">Replay the surprise ↺</button>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const gift=$('gift');
+function openSurprise(){
+  if(!$('birthday').classList.contains('hidden'))return;
+  gift.classList.add('open');
+  setTimeout(()=>{$('opening').classList.add('hidden');$('birthday').classList.remove('hidden');$('birthday').scrollIntoView({behavior:'smooth'});burstConfetti(110)},500);
+}
+gift.addEventListener('click',openSurprise);
+gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSurprise()}});
+$('openBtn').addEventListener('click',openSurprise);
+$('messageBtn').addEventListener('click',()=>{$('birthday').classList.add('hidden');$('message').classList.remove('hidden');$('message').scrollIntoView({behavior:'smooth'});burstConfetti(45)});
+$('againBtn').addEventListener('click',()=>{['birthday','message'].forEach(id=>$(id).classList.add('hidden'));$('opening').classList.remove('hidden');gift.classList.remove('open');$('opening').scrollIntoView({behavior:'smooth'})});
+function burstConfetti(count){
+ const host=$('confetti');const colors=['#ff78a5','#ffd1df','#e8a4c0','#fff','#d85a8c','#f5c3d5'];
+ for(let i=0;i<count;i++){const el=document.createElement('i');el.className='confetti-piece';el.style.left=Math.random()*100+'%';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.animationDelay=Math.random()*.8+'s';el.style.animationDuration=(2.4+Math.random()*2)+'s';el.style.transform=`rotate(${Math.random()*360}deg)`;host.appendChild(el);setTimeout(()=>el.remove(),5000)}
+}
+const particles=$('particles');
+for(let i=0;i<22;i++){const el=document.createElement('span');el.className='particle';el.textContent=['♡','✦','✧','♥'][i%4];el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*18)+'px';el.style.animationDuration=(12+Math.random()*15)+'s';el.style.animationDelay=(-Math.random()*24)+'s';particles.appendChild(el)}
+</script>
+</body>
+</html>
